@@ -560,7 +560,7 @@ document.querySelectorAll('.grid').forEach(grid=>{
   grid.querySelectorAll('.opt').forEach(opt=>{
     opt.addEventListener('click', ()=>{
       grid.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel')); opt.classList.add('sel');
-      data[key] = opt.textContent.trim().replace(/^\S+\s*/, ''); data[key+'Icon'] = opt.querySelector('.i').textContent;
+      data[key] = [...opt.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim(); data[key+'Icon'] = opt.querySelector('.i').textContent;
       next.disabled = false;
     });
   });
