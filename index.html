@@ -2,9 +2,20 @@
 <html lang="mn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Чамд 💌</title>
-<meta name="claude:search" content="A playful romantic date invitation in Mongolian. The viewer joins a broken heart, opens a sealed envelope, answers yes to a date and picks the day, activity and time, ending with a date ticket. Dark red night theme with snow, petals and hearts.">
+<meta name="description" content="Чамд нэг захидал ирлээ 💌">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Чамд 💌">
+<meta property="og:description" content="Чамд нэг захидал ирлээ. Нээгээд үзээрэй.">
+<meta property="og:url" content="https://enkhee90441026-dev.github.io/DATE/">
+<meta property="og:image" content="https://enkhee90441026-dev.github.io/DATE/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14081a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E💌%3C/text%3E%3C/svg%3E">
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Manrope:wght@400;600;700&family=Caveat:wght@500;700&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
@@ -196,6 +207,11 @@
   .fin-text.on{opacity:1}
   .fin-text p{font-family:Caveat,cursive;font-size:30px;color:#ffd6de;margin-bottom:16px}
   .fin-text button{background:transparent;color:#c3a2aa;border:1px solid #4a1a26;padding:10px 22px;font-size:14px}
+  :focus-visible{outline:2px solid var(--red2);outline-offset:4px}
+  h1:focus{outline:none}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  }
 </style>
 </head>
 <body>
@@ -214,15 +230,15 @@
     <div class="bigtitle">Энэ зүрх хагарчихжээ… 💔</div>
     <div class="hint">Хоёр хэсгийг нь чирээд нийлүүлээрэй</div>
     <div id="puzzle">
-      <svg class="piece" id="pieceL" viewBox="0 0 200 180"><use href="#heartL"/></svg>
-      <svg class="piece" id="pieceR" viewBox="0 0 200 180"><use href="#heartR"/></svg>
+      <svg class="piece" id="pieceL" viewBox="0 0 200 180" tabindex="0" role="button" aria-label="Зүрхний зүүн хэсэг. Enter дарж нийлүүлнэ"><use href="#heartL"/></svg>
+      <svg class="piece" id="pieceR" viewBox="0 0 200 180" tabindex="0" role="button" aria-label="Зүрхний баруун хэсэг. Enter дарж нийлүүлнэ"><use href="#heartR"/></svg>
     </div>
   </div>
 
   <!-- 1. ДУГТУЙ -->
   <div class="scene" id="envScene">
     <div class="bigtitle">Чамд нэг <em>захидал</em> ирлээ</div>
-    <div class="envelope" id="envelope">
+    <div class="envelope" id="envelope" tabindex="0" role="button" aria-label="Захидлыг нээх">
       <div class="env-back"></div>
       <div class="letter">Чамд 💌</div>
       <div class="env-front"></div>
@@ -236,8 +252,8 @@
   <div class="card" id="card">
     <section class="step active" id="s1">
       <div class="pet" id="pet">🐱</div>
-      <h1 id="typeTitle"></h1>
-      <p class="sub reveal" id="plea">Зөв товчоо дараарай 😌</p>
+      <h1 id="typeTitle" aria-label="Хэй… надтай болзоонд явах уу?"></h1>
+      <p class="sub reveal" id="plea" aria-live="polite">Зөв товчоо дараарай 😌</p>
       <div class="btns reveal" id="btns1">
         <button class="yes" id="yesBtn">Тийм 💗</button>
         <button class="no" id="noBtn">Үгүй</button>
@@ -294,7 +310,7 @@
         <div class="row"><span>Хувцаслалт</span><b>Хамгийн хөөрхөн нь ✨</b></div>
       </div>
       <button class="next" id="copyBtn">Хариугаа хуулах 📋</button>
-      <p class="small" id="copyMsg">Хуулаад надад илгээгээрэй, эсвэл скриншот хийгээрэй 🥰</p>
+      <p class="small" id="copyMsg" aria-live="polite">Хуулаад надад илгээгээрэй, эсвэл скриншот хийгээрэй 🥰</p>
     </section>
 
   </div>
@@ -315,6 +331,7 @@
 
 <script>
 const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;   // хөдөлгөөн багасгах тохиргоо
 
 /* =========================================================
    ӨДӨР / ШӨНӨ
@@ -324,7 +341,7 @@ let isDay = hr >= 6 && hr < 18;
 function applyMode(){
   document.body.classList.toggle('day', isDay);
   $('modeBtn').textContent = isDay ? '☀️' : '🌙';
-  initFx();
+  initFx(); if(calm) fxLoop();
 }
 $('modeBtn').addEventListener('click', e=>{ e.stopPropagation(); isDay = !isDay; applyMode(); });
 
@@ -380,10 +397,11 @@ function fxLoop(){
     }
   }
   fc.globalAlpha = 1;
-  requestAnimationFrame(fxLoop);
+  if(!calm) requestAnimationFrame(fxLoop);
 }
-size(); applyMode(); fxLoop();
-addEventListener('resize', ()=>{ size(); initFx(); });
+size(); applyMode(); if(!calm) fxLoop();
+// iPhone дээр гүйлгэхэд хаягийн мөр нуугдаж өндөр нь л өөрчлөгддөг: тэр үед цасыг дахин үүсгэхгүй
+addEventListener('resize', ()=>{ const w0 = W; size(); if(W !== w0) initFx(); if(calm) fxLoop(); });
 
 /* ---------- босох зүрхнүүд / хүрэхэд зүрх ---------- */
 function spawnHeart(){
@@ -393,7 +411,7 @@ function spawnHeart(){
   h.style.animationDuration = (2.5 + Math.random()*2) + 's';
   $('hearts').appendChild(h); setTimeout(()=>h.remove(), 5000);
 }
-function burst(n=40){ for(let i=0;i<n;i++) setTimeout(spawnHeart, i*35); }
+function burst(n=40){ if(calm) return; for(let i=0;i<n;i++) setTimeout(spawnHeart, i*35); }
 document.addEventListener('pointerdown', e=>{
   const t = document.createElement('div'); t.className = 'tapheart';
   t.textContent = ['💗','💖','❤️','💕','🩷'][Math.floor(Math.random()*5)];
@@ -405,6 +423,7 @@ document.addEventListener('pointerdown', e=>{
 const cc = $('confetti').getContext('2d');
 let parts = [], confRun = false;
 function confetti(n=170){
+  if(calm) return;
   const colors = ['#e0284f','#ff6b8a','#ffd6de','#ffffff','#ffb3c1','#e8c766'];
   for(let i=0;i<n;i++) parts.push({x:W/2, y:H/2, vx:(Math.random()-.5)*16, vy:-Math.random()*16-4, w:6+Math.random()*6, h:8+Math.random()*8,
     r:Math.random()*6, vr:(Math.random()-.5)*.4, c:colors[Math.floor(Math.random()*colors.length)], life:0});
@@ -448,7 +467,7 @@ $('mute').addEventListener('click', e=>{
 const pieces = { L:{el:$('pieceL'), x:-62, y:46, r:-18}, R:{el:$('pieceR'), x:64, y:-40, r:16} };
 function place(p){ p.el.style.transform = `translate(${p.x}px,${p.y}px) rotate(${p.r}deg)`; }
 place(pieces.L); place(pieces.R);
-let puzzleDone = false;
+let puzzleDone = false, taps = 0;
 Object.values(pieces).forEach(p=>{
   let sx, sy, ox, oy, id = null;
   p.el.addEventListener('pointerdown', e=>{
@@ -471,7 +490,9 @@ Object.values(pieces).forEach(p=>{
     id = null; p.el.classList.remove('drag');
     const other = p === pieces.L ? pieces.R : pieces.L;
     if(Math.hypot(p.x - other.x, p.y - other.y) < 34) joinHeart();
+    else if(Math.hypot(e.clientX - sx, e.clientY - sy) < 6 && ++taps >= 3) joinHeart();   // чирж чадахгүй бол 3 удаа дарахад нийлнэ
   };
+  p.el.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); joinHeart(); } });
   p.el.addEventListener('pointerup', up); p.el.addEventListener('pointercancel', up);
 });
 function joinHeart(){
@@ -482,13 +503,14 @@ function joinHeart(){
   document.querySelector('#puzzleScene .bigtitle').textContent = 'Зүрх эдгэрлээ 💗';
   document.querySelector('#puzzleScene .hint').textContent = '';
   setTimeout(()=>{ burst(30); }, 500);
-  setTimeout(()=>{ $('puzzleScene').classList.remove('on'); $('envScene').classList.add('on'); }, 2000);
+  setTimeout(()=>{ $('puzzleScene').classList.remove('on'); $('envScene').classList.add('on'); $('envelope').focus({preventScroll:true}); }, 2000);
 }
 
 /* =========================================================
    1. ДУГТУЙ → бичгийн машин
    ========================================================= */
 let opened = false;
+$('envelope').addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('envelope').click(); } });
 $('envScene').addEventListener('click', ()=>{
   if(opened) return; opened = true;
   startMusic();
@@ -517,7 +539,8 @@ function typeTitle(){
    2. ТИЙМ / ҮГҮЙ
    ========================================================= */
 const data = {};
-function go(n){ document.querySelectorAll('.step').forEach(s=>s.classList.remove('active')); $('s'+n).classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+function go(n){ document.querySelectorAll('.step').forEach(s=>s.classList.remove('active')); $('s'+n).classList.add('active'); window.scrollTo({top:0,behavior:calm?'auto':'smooth'});
+  const t = $('s'+n).querySelector('h1'); t.tabIndex = -1; t.focus({preventScroll:true}); }
 const noBtn = $('noBtn'), yesBtn = $('yesBtn'), plea = $('plea'), pet = $('pet');
 const pets  = ["🐱","😿","🥺","😢","😭","💔"];
 const pleas = ["Итгэлтэй байна уу? 🥺","Муур минь гуниглаж байна шүү…","Би уйлах нь ээ 😢","Сүүлчийн боломж шүү…","За тэгвэл… 😏"];
@@ -526,6 +549,7 @@ function flee(e){
   if(turned) return;
   if(e){ e.preventDefault(); e.stopPropagation(); }
   tries++;
+  const hadFocus = document.activeElement === noBtn;
   plea.textContent = pleas[Math.min(tries-1, pleas.length-1)];
   pet.textContent = pets[Math.min(tries, pets.length-1)];
   pet.classList.remove('bounce'); void pet.offsetWidth; pet.classList.add('bounce');
@@ -535,6 +559,7 @@ function flee(e){
     noBtn.classList.remove('flee'); noBtn.style.left = noBtn.style.top = '';
     $('btns1').appendChild(noBtn);
     noBtn.classList.add('turned'); noBtn.textContent = "Тийм 💗"; noBtn.style.transform = 'scale(1.1)';
+    if(hadFocus) noBtn.focus();
     plea.textContent = 'Хаха, одоо бүгд "Тийм" боллоо 😏💗'; pet.textContent = "😻";
     return;
   }
@@ -543,12 +568,15 @@ function flee(e){
   noBtn.classList.add('flee');
   noBtn.style.left = (pad + Math.random()*(W - r.width - pad*2)) + 'px';
   noBtn.style.top  = (pad + Math.random()*(H - r.height - pad*2)) + 'px';
+  if(hadFocus) noBtn.focus();
 }
 noBtn.addEventListener('mouseenter', ()=>{ if(!turned) flee(); });
 noBtn.addEventListener('touchstart', e=>{ if(!turned) flee(e); }, {passive:false});
 noBtn.addEventListener('click', e=>{ if(turned) sayYes(); else flee(e); });
 yesBtn.addEventListener('click', sayYes);
+let said = false;
 function sayYes(){
+  if(said) return; said = true;   // хоёр дарахад нэг л удаа
   noBtn.style.display = 'none'; pet.textContent = "😻";
   shakeScreen(); confetti(); burst();
   setTimeout(()=>go(2), 700);
