@@ -118,6 +118,7 @@
   .step.active{display:block}
   @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   .pet{font-size:70px;line-height:1;margin-bottom:12px;display:inline-block}
+  .pet img{height:130px;width:auto;max-width:100%;display:block}
   .pet.bounce{animation:petb .5s}
   @keyframes petb{30%{transform:scale(1.25) rotate(-8deg)}60%{transform:scale(.9) rotate(6deg)}}
   .emoji{font-size:60px;line-height:1;margin-bottom:12px;display:inline-block;animation:beat 1.3s ease-in-out infinite}
@@ -235,7 +236,7 @@
   <!-- 2. КАРТ -->
   <div class="card" id="card">
     <section class="step active" id="s1">
-      <div class="pet" id="pet">🐱</div>
+      <div class="pet" id="pet"><img src="emoji-sad.webp" alt="🥺"></div>
       <h1 id="typeTitle"></h1>
       <p class="sub reveal" id="plea">Зөв товчоо дараарай 😌</p>
       <div class="btns reveal" id="btns1">
@@ -246,13 +247,10 @@
 
     <section class="step" id="s2">
       <div class="dots"><span class="on"></span><span></span><span></span></div>
-      <h1>Йэээ! 🥹<br>Аль өдөр болох вэ?</h1>
-      <p class="sub">Чамд тохирох өдрийг сонго</p>
+      <h1>Йэээ! 🥹<br>12 сарын 31-нд уулзъя</h1>
+      <p class="sub">Өдөр дээр дарж баталгаажуулаарай</p>
       <div class="grid" data-key="day">
-        <button class="opt"><span class="i">🌙</span>Энэ Баасан</button>
-        <button class="opt"><span class="i">☀️</span>Энэ Бямба</button>
-        <button class="opt"><span class="i">🌤️</span>Энэ Ням</button>
-        <button class="opt"><span class="i">📅</span>Чи шийд</button>
+        <button class="opt wide"><span class="i">🎆</span>12 сарын 31</button>
       </div>
       <button class="next" disabled>Дараах →</button>
     </section>
@@ -519,15 +517,17 @@ function typeTitle(){
 const data = {};
 function go(n){ document.querySelectorAll('.step').forEach(s=>s.classList.remove('active')); $('s'+n).classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
 const noBtn = $('noBtn'), yesBtn = $('yesBtn'), plea = $('plea'), pet = $('pet');
-const pets  = ["🐱","😿","🥺","😢","😭","💔"];
-const pleas = ["Итгэлтэй байна уу? 🥺","Муур минь гуниглаж байна шүү…","Би уйлах нь ээ 😢","Сүүлчийн боломж шүү…","За тэгвэл… 😏"];
+const petImg = {sad:'<img src="emoji-sad.webp" alt="🥺">', fall:'<img src="emoji-fall.webp" alt="😭">'};
+new Image().src = 'emoji-fall.webp';   // урьдчилж ачаална
+const pets  = [petImg.sad, petImg.sad, petImg.fall];
+const pleas = ["Итгэлтэй байна уу? 🥺","Би газар хэвтлээ шүү…","Би уйлах нь ээ 😢","Сүүлчийн боломж шүү…","За тэгвэл… 😏"];
 let tries = 0, scale = 1, turned = false;
 function flee(e){
   if(turned) return;
   if(e){ e.preventDefault(); e.stopPropagation(); }
   tries++;
   plea.textContent = pleas[Math.min(tries-1, pleas.length-1)];
-  pet.textContent = pets[Math.min(tries, pets.length-1)];
+  pet.innerHTML = pets[Math.min(tries, pets.length-1)];
   pet.classList.remove('bounce'); void pet.offsetWidth; pet.classList.add('bounce');
   scale = Math.min(scale + 0.08, 1.35); yesBtn.style.transform = `scale(${scale})`;
   if(tries >= 5){
