@@ -118,7 +118,14 @@
   .step.active{display:block}
   @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   .pet{font-size:70px;line-height:1;margin-bottom:12px;display:inline-block}
-  .pet img{height:130px;width:auto;max-width:100%;display:block}
+  .pet img{height:170px;width:auto;max-width:100%;display:block}
+  .duo{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:16px}
+  .duo img{height:110px;width:auto;animation:float 3s ease-in-out infinite}
+  .duo img:last-child{animation-delay:-1.5s}
+  .duo .emoji{font-size:44px;margin:0}
+  .heart img{display:block;height:80px;width:auto}
+  .scene .duo{margin-bottom:0}
+  @media (max-height:740px){.scene{gap:12px}.scene .duo img{height:90px}.envelope{margin-top:30px}.moon{top:12px;left:16px;width:44px;height:44px}}
   .pet.bounce{animation:petb .5s}
   @keyframes petb{30%{transform:scale(1.25) rotate(-8deg)}60%{transform:scale(.9) rotate(6deg)}}
   .emoji{font-size:60px;line-height:1;margin-bottom:12px;display:inline-block;animation:beat 1.3s ease-in-out infinite}
@@ -213,6 +220,7 @@
   <!-- 0. ЗҮРХ УГСРАХ -->
   <div class="scene on" id="puzzleScene">
     <div class="bigtitle">Энэ зүрх хагарчихжээ… 💔</div>
+    <div class="duo"><img src="emoji-sad.webp" alt=""><img src="emoji-fall.webp" alt=""></div>
     <div class="hint">Хоёр хэсгийг нь чирээд нийлүүлээрэй</div>
     <div id="puzzle">
       <svg class="piece" id="pieceL" viewBox="0 0 200 180"><use href="#heartL"/></svg>
@@ -230,6 +238,7 @@
       <div class="flap"></div>
       <div class="seal">♥</div>
     </div>
+    <div class="duo"><img src="emoji-sad.webp" alt=""><img src="emoji-fall.webp" alt=""></div>
     <div class="hint">Лацан дээр дарж нээгээрэй ✨</div>
   </div>
 
@@ -246,49 +255,20 @@
     </section>
 
     <section class="step" id="s2">
-      <div class="dots"><span class="on"></span><span></span><span></span></div>
+      <div class="duo"><img src="emoji-sad.webp" alt=""><img src="emoji-fall.webp" alt=""></div>
       <h1>Йэээ! 🥹<br>12 сарын 31-нд уулзъя</h1>
       <p class="sub">Өдөр дээр дарж баталгаажуулаарай</p>
       <div class="grid" data-key="day">
         <button class="opt wide"><span class="i">🎆</span>12 сарын 31</button>
       </div>
-      <button class="next" disabled>Дараах →</button>
-    </section>
-
-    <section class="step" id="s3">
-      <div class="dots"><span class="on"></span><span class="on"></span><span></span></div>
-      <h1>Юу хийх вэ?</h1>
-      <p class="sub">Хамтдаа юу хиймээр байна?</p>
-      <div class="grid" data-key="what">
-        <button class="opt"><span class="i">☕</span>Кофе уух</button>
-        <button class="opt"><span class="i">🍝</span>Оройн хоол</button>
-        <button class="opt"><span class="i">🎬</span>Кино үзэх</button>
-        <button class="opt"><span class="i">🌃</span>Шөнийн алхалт</button>
-        <button class="opt wide"><span class="i">🎡</span>Бүгдийг нь</button>
-      </div>
-      <button class="next" disabled>Дараах →</button>
-    </section>
-
-    <section class="step" id="s4">
-      <div class="dots"><span class="on"></span><span class="on"></span><span class="on"></span></div>
-      <h1>Хэдэн цагт?</h1>
-      <p class="sub">Би чамайг авахаар очно 😎</p>
-      <div class="grid" data-key="time">
-        <button class="opt"><span class="i">🌅</span>Өдөр 14:00</button>
-        <button class="opt"><span class="i">🌇</span>Орой 17:00</button>
-        <button class="opt"><span class="i">🌆</span>Орой 19:00</button>
-        <button class="opt"><span class="i">🌌</span>Шөнө 21:00</button>
-      </div>
       <button class="next" disabled>Болзоог баталгаажуулах 💌</button>
     </section>
 
     <section class="step" id="s5">
-      <div class="emoji">💘</div>
+      <div class="duo"><img src="emoji-sad.webp" alt=""><span class="emoji">💘</span><img src="emoji-fall.webp" alt=""></div>
       <h1>Болзоо <em>баталгаажлаа!</em></h1>
       <div class="ticket">
         <div class="row"><span>Өдөр</span><b id="tDay"></b></div>
-        <div class="row"><span>Юу хийх</span><b id="tWhat"></b></div>
-        <div class="row"><span>Цаг</span><b id="tTime"></b></div>
         <div class="row"><span>Хувцаслалт</span><b>Хамгийн хөөрхөн нь ✨</b></div>
       </div>
       <button class="next" id="copyBtn">Хариугаа хуулах 📋</button>
@@ -387,7 +367,8 @@ addEventListener('resize', ()=>{ size(); initFx(); });
 function spawnHeart(){
   const h = document.createElement('div');
   h.className = 'heart'; h.textContent = ['♥','❤','💗','💖'][Math.floor(Math.random()*4)];
-  h.style.left = Math.random()*100 + 'vw'; h.style.fontSize = (14 + Math.random()*22) + 'px';
+  if(Math.random() < .25) h.innerHTML = Math.random() < .5 ? petImg.sad : petImg.fall;
+  h.style.left = Math.random()*90 + 'vw'; h.style.fontSize = (14 + Math.random()*22) + 'px';
   h.style.animationDuration = (2.5 + Math.random()*2) + 's';
   $('hearts').appendChild(h); setTimeout(()=>h.remove(), 5000);
 }
@@ -565,16 +546,13 @@ document.querySelectorAll('.grid').forEach(grid=>{
     });
   });
   next.addEventListener('click', ()=>{
-    const n = +section.id.slice(1);
-    if(n === 4){
-      $('tDay').textContent = data.dayIcon+' '+data.day; $('tWhat').textContent = data.whatIcon+' '+data.what; $('tTime').textContent = data.timeIcon+' '+data.time;
-      confetti(); burst();
-    }
-    go(n + 1);
+    $('tDay').textContent = data.dayIcon+' '+data.day;
+    confetti(); burst();
+    go(5);
   });
 });
 $('copyBtn').addEventListener('click', async ()=>{
-  const txt = `💘 Болзоонд ТИЙМ гэлээ!\n📅 ${data.day}\n✨ ${data.what}\n⏰ ${data.time}`;
+  const txt = `💘 Болзоонд ТИЙМ гэлээ!\n📅 ${data.day}`;
   try{ await navigator.clipboard.writeText(txt); $('copyMsg').textContent = "Хуулагдлаа! Одоо надад илгээгээрэй 💌"; }
   catch(e){ $('copyMsg').textContent = "Хуулж чадсангүй — скриншот хийгээд илгээгээрэй 📸"; }
 });
